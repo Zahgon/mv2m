@@ -17,11 +17,9 @@ package it.cosenonjaviste.demomv2m.core.currencyconverter4;
 
 import android.databinding.ObservableBoolean;
 import android.support.annotation.NonNull;
-
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
-
 import it.cosenonjaviste.demomv2m.R;
 import it.cosenonjaviste.demomv2m.core.MessageManager;
 import it.cosenonjaviste.mv2m.rx.RxViewModel;
@@ -42,33 +40,13 @@ public class CurrencyConverterViewModel extends RxViewModel<Void, CurrencyConver
         this.messageManager = messageManager;
     }
 
-    @NonNull @Override public CurrencyConverterModel createModel() {
-        return new CurrencyConverterModel();
+    @NonNull
+    @Override
+    public CurrencyConverterModel createModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void calculate() {
-        String inputString = model.input.get();
-        try {
-            final float input = Float.parseFloat(inputString);
-            subscribe(
-                    new Action1<Boolean>() {
-                        @Override public void call(Boolean b) {
-                            loading.set(b);
-                        }
-                    },
-                    rateLoader.loadRate(),
-                    new Action1<Float>() {
-                        @Override public void call(Float rate) {
-                            DecimalFormat decimalFormat = new DecimalFormat("0.00", DecimalFormatSymbols.getInstance(Locale.US));
-                            model.output.set(decimalFormat.format(input * rate));
-                        }
-                    }, new Action1<Throwable>() {
-                        @Override public void call(Throwable throwable) {
-                            messageManager.showMessage(activityHolder, R.string.error_loading_rate);
-                        }
-                    });
-        } catch (NumberFormatException e) {
-            messageManager.showMessage(activityHolder, R.string.conversion_error);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

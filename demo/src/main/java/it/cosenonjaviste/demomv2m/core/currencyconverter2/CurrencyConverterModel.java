@@ -17,7 +17,6 @@ package it.cosenonjaviste.demomv2m.core.currencyconverter2;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-
 import it.cosenonjaviste.twowaydatabinding.ObservableString;
 
 public class CurrencyConverterModel implements Parcelable {
@@ -36,24 +35,24 @@ public class CurrencyConverterModel implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        dest.writeParcelable(input, flags);
-        dest.writeParcelable(output, flags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int describeContents() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final Creator<CurrencyConverterModel> CREATOR = new Creator<CurrencyConverterModel>() {
+
         @Override
         public CurrencyConverterModel createFromParcel(Parcel in) {
-            return new CurrencyConverterModel(in);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CurrencyConverterModel[] newArray(int size) {
-            return new CurrencyConverterModel[size];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 }

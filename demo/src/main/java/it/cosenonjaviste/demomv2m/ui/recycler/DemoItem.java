@@ -16,6 +16,7 @@
 package it.cosenonjaviste.demomv2m.ui.recycler;
 
 public class DemoItem {
+
     private String name;
 
     public DemoItem(String name) {
@@ -23,6 +24,6 @@ public class DemoItem {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

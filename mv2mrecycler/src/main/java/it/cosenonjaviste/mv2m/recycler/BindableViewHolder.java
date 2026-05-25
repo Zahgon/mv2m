@@ -29,29 +29,27 @@ public abstract class BindableViewHolder<T> extends RecyclerView.ViewHolder {
     }
 
     public static <B extends ViewDataBinding, T> BindableViewHolder<T> create(B binding, Binder<B, T> binder) {
-        return new SimpleBindableViewHolder<>(binding, binder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <B extends ViewDataBinding, T> BindableViewHolder<T> create(B binding, int variableId) {
-        return new SimpleBindableViewHolder<>(binding, variableId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @NonNull public static <T> BindableAdapter.ViewHolderFactory<T> factory(
-            final LayoutInflater layoutInflater, final int variableId, final BindingInflater bindingInflater) {
-        return new BindableAdapter.ViewHolderFactory<T>() {
-            @Override public BindableViewHolder<T> create(ViewGroup viewGroup) {
-                return BindableViewHolder.create(bindingInflater.inflate(layoutInflater, viewGroup, false), variableId);
-            }
-        };
+    @NonNull
+    public static <T> BindableAdapter.ViewHolderFactory<T> factory(final LayoutInflater layoutInflater, final int variableId, final BindingInflater bindingInflater) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract void bind(T item);
 
     public interface Binder<B extends ViewDataBinding, T> {
+
         void bind(B binding, T item);
     }
 
     public interface BindingInflater {
+
         ViewDataBinding inflate(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean attachToRoot);
     }
 }

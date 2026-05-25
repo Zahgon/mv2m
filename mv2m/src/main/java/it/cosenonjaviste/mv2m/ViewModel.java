@@ -36,61 +36,61 @@ public abstract class ViewModel<A, M extends Parcelable> {
     protected Activity activity;
 
     public void pause() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void resume() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void destroy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void detachView() {
-        activityHolder.setViewModelContainer(null);
-        activity = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @NonNull protected abstract M createModel();
+    @NonNull
+    protected abstract M createModel();
 
     public void initArgumentAndModel(A arguments, M model) {
-        this.argument = arguments;
-        this.model = model != null ? model : createModel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public M initAndResume() {
-        return initAndResume(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public M initAndResume(A arguments) {
-        initArgumentAndModel(arguments, null);
-        resume();
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public M getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public A getArgument() {
-        return argument;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void attachActivity(ViewModelContainer<?> view) {
-        this.activityHolder.setViewModelContainer(view);
-        activity = view.getActivity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ActivityResult onBackPressed() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onResult(int requestCode, ActivityResult activityResult) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getOptionMenuId() {
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean onOptionsItemSelected(int itemId) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

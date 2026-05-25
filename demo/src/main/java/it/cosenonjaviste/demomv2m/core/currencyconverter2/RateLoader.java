@@ -18,7 +18,8 @@ package it.cosenonjaviste.demomv2m.core.currencyconverter2;
 import java.util.Random;
 
 public class RateLoader {
+
     public float loadRate() {
-        return 1 + new Random().nextInt(300) / 1000f;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

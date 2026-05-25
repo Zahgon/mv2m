@@ -4,3 +4,7 @@
 .DS_Store
 /build
 *.iml
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

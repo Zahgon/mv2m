@@ -15,9 +15,7 @@
  */
 package it.cosenonjaviste.mv2m.rx;
 
-
 import android.os.Parcelable;
-
 import it.cosenonjaviste.mv2m.ViewModel;
 import rx.Observable;
 import rx.functions.Action1;
@@ -30,23 +28,26 @@ public abstract class RxViewModel<A, M extends Parcelable> extends ViewModel<A, 
         rxHolder = new RxHolder(schedulerManager != null ? schedulerManager : SchedulerManager.IDENTITY);
     }
 
-    @Override public void resume() {
-        rxHolder.resubscribePendingObservable();
+    @Override
+    public void resume() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void pause() {
-        rxHolder.pause();
+    @Override
+    public void pause() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void destroy() {
-        rxHolder.destroy();
+    @Override
+    public void destroy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> void subscribe(Action1<Boolean> loadingAction, Observable<T> observable, Action1<? super T> onNext, Action1<Throwable> onError) {
-        rxHolder.subscribe(loadingAction, observable, onNext, onError);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> void subscribe(Observable<T> observable, Action1<? super T> onNext, Action1<Throwable> onError) {
-        rxHolder.subscribe(observable, onNext, onError);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

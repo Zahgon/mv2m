@@ -19,10 +19,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.support.annotation.NonNull;
 import android.support.annotation.VisibleForTesting;
-
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
-
 import it.cosenonjaviste.demomv2m.BuildConfig;
 import it.cosenonjaviste.demomv2m.core.Navigator;
 import it.cosenonjaviste.demomv2m.model.NoteLoader;
@@ -45,73 +43,53 @@ public class ObjectFactory {
     private static ObjectFactory singleton;
 
     public static ObjectFactory singleton() {
-        if (singleton == null) {
-            singleton = new ObjectFactory();
-        }
-        return singleton;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     public static void setSingleton(ObjectFactory singleton) {
-        ObjectFactory.singleton = singleton;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @NonNull public Navigator navigator() {
-        if (navigator == null) {
-            navigator = new ActivityNavigator();
-        }
-        return navigator;
+    @NonNull
+    public Navigator navigator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @NonNull public NoteSaver noteSaverService() {
-        if (noteSaver == null) {
-            noteSaver = createService(NoteSaver.class);
-        }
-        return noteSaver;
+    @NonNull
+    public NoteSaver noteSaverService() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @NonNull public NoteLoader noteLoaderService() {
-        if (noteLoader == null) {
-            noteLoader = createService(NoteLoader.class);
-        }
-        return noteLoader;
+    @NonNull
+    public NoteLoader noteLoaderService() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> T createService(Class<T> serviceClass) {
         //    curl -X GET \
-//            -H "Content-Type: application/json" \
-//    https://api.parse.com/1/classes/Note
+        //            -H "Content-Type: application/json" \
+        //    https://api.parse.com/1/classes/Note
+        RestAdapter restAdapter = new RestAdapter.Builder().setRequestInterceptor(new RequestInterceptor() {
 
-        RestAdapter restAdapter = new RestAdapter.Builder()
-                .setRequestInterceptor(new RequestInterceptor() {
-                    @Override public void intercept(RequestFacade request) {
-                        request.addHeader("X-Parse-Application-Id", "kRXsTF3e1IijVicMEUNDce2rmpafKfigrwzKRBwF");
-                        request.addHeader("X-Parse-REST-API-Key", "6hcfLUihLi68T0SqD2KeIBfmv6ILs8VeEegxS02X");
-                    }
-                })
-                .setEndpoint("https://api.parse.com/1/classes/")
-                .build();
+            @Override
+            public void intercept(RequestFacade request) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }).setEndpoint("https://api.parse.com/1/classes/").build();
         if (BuildConfig.DEBUG) {
             restAdapter.setLogLevel(RestAdapter.LogLevel.FULL);
         }
         return restAdapter.create(serviceClass);
     }
 
-    @NonNull public Executor backgroundExecutor() {
-        if (backgroundExecutor == null) {
-            backgroundExecutor = Executors.newCachedThreadPool();
-        }
-        return backgroundExecutor;
+    @NonNull
+    public Executor backgroundExecutor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @NonNull public Executor uiExecutor() {
-        if (uiExecutor == null) {
-            uiExecutor = new Executor() {
-                @Override public void execute(Runnable command) {
-                    new Handler(Looper.getMainLooper()).post(command);
-                }
-            };
-        }
-        return uiExecutor;
+    @NonNull
+    public Executor uiExecutor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

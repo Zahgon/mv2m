@@ -17,14 +17,12 @@ package it.cosenonjaviste.demomv2m.core.currencyconverter4;
 
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
-
 import rx.Observable;
 import rx.schedulers.Schedulers;
 
 public class RateLoader {
+
     public Observable<Float> loadRate() {
-        return Observable
-                .just(1 + new Random().nextInt(300) / 1000f)
-                .delay(10, TimeUnit.SECONDS, Schedulers.immediate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

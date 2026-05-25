@@ -27,20 +27,17 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 
 class ViewModelManager<VM extends ViewModel<?, ?>> {
+
     public static final String RESULT_DATA = "RESULT_DATA";
 
     private VM viewModel;
 
     public <A extends AppCompatActivity & ViewModelContainer<VM>> VM getOrCreate(A activity, Bundle state) {
-        return getOrCreate(activity, activity.getSupportFragmentManager(), state, activity.getIntent().getExtras());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <F extends Fragment & ViewModelContainer<VM>> VM getOrCreate(F fragment, Bundle state) {
-        VM viewModel = getOrCreate(fragment, fragment.getActivity().getSupportFragmentManager(), state, fragment.getArguments());
-        if (viewModel.getOptionMenuId() > 0) {
-            fragment.setHasOptionsMenu(true);
-        }
-        return viewModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private VM getOrCreate(final ViewModelContainer<VM> container, FragmentManager fragmentManager, Bundle state, Bundle arguments) {
@@ -59,53 +56,39 @@ class ViewModelManager<VM extends ViewModel<?, ?>> {
             }
             ((ViewModel) viewModel).initArgumentAndModel(args, model);
         }
-
         viewModel.attachActivity(container);
-
         return viewModel;
     }
 
     public void resume() {
-        viewModel.resume();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void pause() {
-        viewModel.pause();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void destroy() {
-        viewModel.detachView();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void saveState(final Bundle outState) {
-        outState.putParcelable(ViewModel.MODEL, viewModel.getModel());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onBackPressed(Activity activity) {
-        ActivityResult result = viewModel.onBackPressed();
-        if (result != null) {
-            Intent intent = new Intent();
-            intent.putExtra(RESULT_DATA, result.getData());
-            activity.setResult(result.isResultOk() ? Activity.RESULT_OK : Activity.RESULT_CANCELED, intent);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        Parcelable resultData = data != null ? data.getParcelableExtra(RESULT_DATA) : null;
-        viewModel.onResult(requestCode, new ActivityResult(resultCode, resultData));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean onCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
-        int menuId = viewModel.getOptionMenuId();
-        if (menuId > 0) {
-            menuInflater.inflate(menuId, menu);
-            return true;
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean onOptionsItemSelected(MenuItem item) {
-        return viewModel.onOptionsItemSelected(item.getItemId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

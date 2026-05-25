@@ -28,47 +28,47 @@ public abstract class ViewModelFragment<VM extends ViewModel<?, ?>> extends Frag
 
     protected VM viewModel;
 
-    @Override public void onCreate(Bundle state) {
-        super.onCreate(state);
-        vmManager = new ViewModelManager<>();
-        viewModel = vmManager.getOrCreate(this, state);
+    @Override
+    public void onCreate(Bundle state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFragmentTag(Object args) {
-        return getClass().getName() + "_" + args;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void onResume() {
-        super.onResume();
-        vmManager.resume();
+    @Override
+    public void onResume() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void onPause() {
-        super.onPause();
-        vmManager.pause();
+    @Override
+    public void onPause() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void onDestroy() {
-        super.onDestroy();
-        vmManager.destroy();
+    @Override
+    public void onDestroy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        vmManager.saveState(outState);
+    @Override
+    public void onSaveInstanceState(Bundle outState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        vmManager.onActivityResult(requestCode, resultCode, data);
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
-        vmManager.onCreateOptionsMenu(menu, inflater);
-        super.onCreateOptionsMenu(menu, inflater);
+    @Override
+    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public boolean onOptionsItemSelected(MenuItem item) {
-        return vmManager.onOptionsItemSelected(item) || super.onOptionsItemSelected(item);
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

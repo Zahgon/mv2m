@@ -22,9 +22,11 @@ import rx.schedulers.Schedulers;
 public class AndroidSchedulerManager implements SchedulerManager {
 
     public <T> Observable<T> bindObservable(Observable<T> observable) {
-        return observable.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void logException(Throwable t) {
+    @Override
+    public void logException(Throwable t) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

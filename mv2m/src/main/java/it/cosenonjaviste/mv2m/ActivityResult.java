@@ -35,14 +35,14 @@ public class ActivityResult {
     }
 
     public boolean isResultOk() {
-        return resultCode == Activity.RESULT_OK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getResultCode() {
-        return resultCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T extends Parcelable> T getData() {
-        return (T) data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,11 +16,9 @@
 package it.cosenonjaviste.demomv2m.core.currencyconverter2;
 
 import android.support.annotation.NonNull;
-
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
-
 import it.cosenonjaviste.demomv2m.R;
 import it.cosenonjaviste.demomv2m.core.MessageManager;
 import it.cosenonjaviste.mv2m.ViewModel;
@@ -36,18 +34,13 @@ public class CurrencyConverterViewModel extends ViewModel<Void, CurrencyConverte
         this.messageManager = messageManager;
     }
 
-    @NonNull @Override public CurrencyConverterModel createModel() {
-        return new CurrencyConverterModel();
+    @NonNull
+    @Override
+    public CurrencyConverterModel createModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void calculate() {
-        String inputString = model.input.get();
-        try {
-            float input = Float.parseFloat(inputString);
-            DecimalFormat decimalFormat = new DecimalFormat("0.00", DecimalFormatSymbols.getInstance(Locale.US));
-            model.output.set(decimalFormat.format(input * rateLoader.loadRate()));
-        } catch (NumberFormatException e) {
-            messageManager.showMessage(activityHolder, R.string.conversion_error);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

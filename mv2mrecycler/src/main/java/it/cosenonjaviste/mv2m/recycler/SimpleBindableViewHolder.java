@@ -42,16 +42,10 @@ public class SimpleBindableViewHolder<B extends ViewDataBinding, T> extends Bind
     }
 
     public void bind(T item) {
-        this.item = item;
-        if (binder != null) {
-            binder.bind(binding, item);
-        } else {
-            binding.setVariable(variableId, item);
-        }
-        binding.executePendingBindings();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T getItem() {
-        return item;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,12 +20,8 @@ import android.support.design.widget.TextInputLayout;
 
 public class DataBindingConverters {
 
-    @BindingAdapter({"app:error"})
+    @BindingAdapter({ "app:error" })
     public static void bindValidationError(TextInputLayout textInputLayout, int errorRes) {
-        if (errorRes != 0) {
-            textInputLayout.setError(textInputLayout.getResources().getString(errorRes));
-        } else {
-            textInputLayout.setError(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

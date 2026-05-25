@@ -16,15 +16,13 @@
 package it.cosenonjaviste.demomv2m.ui;
 
 import android.support.design.widget.Snackbar;
-
 import it.cosenonjaviste.demomv2m.core.MessageManager;
 import it.cosenonjaviste.mv2m.ActivityHolder;
 
 public class SnackbarMessageManager implements MessageManager {
 
-    @Override public void showMessage(ActivityHolder activityHolder, int message) {
-        if (activityHolder != null) {
-            Snackbar.make(activityHolder.getActivity().findViewById(android.R.id.content), message, Snackbar.LENGTH_LONG).show();
-        }
+    @Override
+    public void showMessage(ActivityHolder activityHolder, int message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

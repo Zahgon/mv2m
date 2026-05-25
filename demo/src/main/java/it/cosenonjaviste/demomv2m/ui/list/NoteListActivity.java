@@ -19,7 +19,6 @@ import android.databinding.DataBindingUtil;
 import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
 import android.view.ViewGroup;
-
 import it.cosenonjaviste.demomv2m.R;
 import it.cosenonjaviste.demomv2m.core.list.NoteListViewModel;
 import it.cosenonjaviste.demomv2m.databinding.NoteListBinding;
@@ -31,24 +30,14 @@ import it.cosenonjaviste.mv2m.recycler.BindableAdapter;
 import it.cosenonjaviste.mv2m.recycler.BindableViewHolder;
 
 public class NoteListActivity extends ViewModelActivity<NoteListViewModel> {
-    @Override public NoteListViewModel createViewModel() {
-        return new NoteListViewModel(
-                ObjectFactory.singleton().noteLoaderService(),
-                ObjectFactory.singleton().backgroundExecutor(),
-                ObjectFactory.singleton().uiExecutor(),
-                ObjectFactory.singleton().navigator());
+
+    @Override
+    public NoteListViewModel createViewModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override protected void onCreate(Bundle state) {
-        super.onCreate(state);
-        NoteListBinding binding = DataBindingUtil.setContentView(this, R.layout.note_list);
-        binding.setViewModel(viewModel);
-        binding.list.setLayoutManager(new LinearLayoutManager(this));
-        BindableAdapter<Note> adapter = new BindableAdapter<>(viewModel.getModel().getItems(), new BindableAdapter.ViewHolderFactory<Note>() {
-            @Override public BindableViewHolder<Note> create(ViewGroup viewGroup) {
-                return new NoteViewHolder(NoteListItemBinding.inflate(getLayoutInflater(), viewGroup, false), viewModel);
-            }
-        });
-        binding.list.setAdapter(adapter);
+    @Override
+    protected void onCreate(Bundle state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@ package it.cosenonjaviste.mv2m.recycler;
 import android.databinding.ObservableList;
 import android.support.v7.widget.RecyclerView;
 import android.view.ViewGroup;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,76 +51,63 @@ public class BindableAdapter<T> extends RecyclerView.Adapter<BindableViewHolder<
     }
 
     public void addViewType(ViewHolderFactory<? extends T> viewHolderFactory, ViewTypeSelector selector) {
-        viewHolderFactories.add(viewHolderFactory);
-        viewTypeSelectors.add(selector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <I extends T> void addViewType(ViewHolderFactory<I> viewHolderFactory, final Class<I> itemClass) {
-        viewHolderFactories.add(viewHolderFactory);
-        viewTypeSelectors.add(new ClassViewTypeSelector<>(itemClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public int getItemViewType(int position) {
-        int i = 0;
-        for (ViewTypeSelector selector : viewTypeSelectors) {
-            if (selector.isOfViewType(position)) {
-                return i;
-            }
-            i++;
-        }
-        if (defaultViewHolderFactory == null) {
-            throw new RuntimeException("No factory found and no default factory available for item in position " + position);
-        }
-        return -1;
+    @Override
+    public int getItemViewType(int position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public BindableViewHolder<T> onCreateViewHolder(ViewGroup viewGroup, int viewType) {
-        ViewHolderFactory<? extends T> factory;
-        if (viewType != -1) {
-            factory = viewHolderFactories.get(viewType);
-        } else {
-            factory = defaultViewHolderFactory;
-        }
-        return (BindableViewHolder) factory.create(viewGroup);
+    @Override
+    public BindableViewHolder<T> onCreateViewHolder(ViewGroup viewGroup, int viewType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void onBindViewHolder(BindableViewHolder<T> viewHolder, int position) {
-        viewHolder.bind(items.get(position));
-        if (onBindListener != null) {
-            onBindListener.call(viewHolder, position);
-        }
+    @Override
+    public void onBindViewHolder(BindableViewHolder<T> viewHolder, int position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public int getItemCount() {
-        return items.size();
+    @Override
+    public int getItemCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOnBindListener(BindListener<T> onBindListener) {
-        this.onBindListener = onBindListener;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public interface ViewHolderFactory<T> {
+
         BindableViewHolder<T> create(ViewGroup viewGroup);
     }
 
     public interface ViewTypeSelector {
+
         boolean isOfViewType(int position);
     }
 
     public interface BindListener<T> {
+
         void call(BindableViewHolder<T> viewHolder, Integer position);
     }
 
     private class ClassViewTypeSelector<I> implements ViewTypeSelector {
+
         private final Class<I> itemClass;
 
         public ClassViewTypeSelector(Class<I> itemClass) {
             this.itemClass = itemClass;
         }
 
-        @Override public boolean isOfViewType(int position) {
-            T item = items.get(position);
-            return item != null && item.getClass().isAssignableFrom(itemClass);
+        @Override
+        public boolean isOfViewType(int position) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

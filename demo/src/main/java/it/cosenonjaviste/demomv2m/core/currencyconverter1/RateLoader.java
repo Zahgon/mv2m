@@ -16,7 +16,6 @@
 package it.cosenonjaviste.demomv2m.core.currencyconverter1;
 
 import android.support.annotation.VisibleForTesting;
-
 import java.util.Random;
 
 public class RateLoader {
@@ -27,15 +26,15 @@ public class RateLoader {
     }
 
     public static RateLoader instance() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     public static void setInstance(RateLoader instance) {
-        RateLoader.INSTANCE = instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public float loadRate() {
-        return 1 + new Random().nextInt(300) / 1000f;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

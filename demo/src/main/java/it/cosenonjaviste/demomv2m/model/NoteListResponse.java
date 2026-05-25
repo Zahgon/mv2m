@@ -19,6 +19,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class NoteListResponse {
+
     private List<Note> results;
 
     NoteListResponse() {
@@ -29,6 +30,6 @@ public class NoteListResponse {
     }
 
     public List<Note> getResults() {
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

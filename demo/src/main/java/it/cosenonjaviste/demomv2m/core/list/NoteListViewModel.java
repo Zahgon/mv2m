@@ -17,10 +17,8 @@ package it.cosenonjaviste.demomv2m.core.list;
 
 import android.databinding.ObservableBoolean;
 import android.support.annotation.NonNull;
-
 import java.util.List;
 import java.util.concurrent.Executor;
-
 import it.cosenonjaviste.demomv2m.R;
 import it.cosenonjaviste.demomv2m.core.Navigator;
 import it.cosenonjaviste.demomv2m.model.Note;
@@ -47,69 +45,44 @@ public class NoteListViewModel extends ViewModel<Void, NoteListModel> {
         this.navigator = navigator;
     }
 
-    @NonNull @Override public NoteListModel createModel() {
-        return new NoteListModel();
+    @NonNull
+    @Override
+    public NoteListModel createModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void resume() {
-        if (!loading.get() && !model.isLoaded()) {
-            reloadData();
-        }
+    @Override
+    public void resume() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void reloadData() {
-        loading.set(true);
-        backgroundExecutor.execute(new Runnable() {
-            @Override public void run() {
-                try {
-                    final List<Note> notes = service.loadItems().getResults();
-                    uiExecutor.execute(new Runnable() {
-                        @Override public void run() {
-                            loading.set(false);
-                            model.loadedData(notes);
-                        }
-                    });
-                } catch (Exception e) {
-                    uiExecutor.execute(new Runnable() {
-                        @Override public void run() {
-                            loading.set(false);
-                            model.loadedWithError();
-                        }
-                    });
-                }
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableBoolean getLoading() {
-        return loading;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void openDetail(String objectId) {
-        navigator.openDetail(activityHolder, objectId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void openCreateNewNote() {
-        navigator.openDetail(activityHolder, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onResult(int requestCode, ActivityResult activityResult) {
-        Note data = activityResult.getData();
-        if (data != null) {
-            model.updateItem(data);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public int getOptionMenuId() {
-        return R.menu.list_menu;
+    @Override
+    public int getOptionMenuId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public boolean onOptionsItemSelected(int itemId) {
-        if (itemId == R.id.new_note) {
-            openCreateNewNote();
-            return true;
-        } else {
-            return super.onOptionsItemSelected(itemId);
-        }
+    @Override
+    public boolean onOptionsItemSelected(int itemId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

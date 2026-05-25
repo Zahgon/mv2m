@@ -19,6 +19,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public class Note implements Parcelable {
+
     private String objectId;
 
     private String title;
@@ -46,38 +47,37 @@ public class Note implements Parcelable {
     }
 
     public String getObjectId() {
-        return objectId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        dest.writeString(objectId);
-        dest.writeString(title);
-        dest.writeString(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int describeContents() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final Creator<Note> CREATOR = new Creator<Note>() {
+
         @Override
         public Note createFromParcel(Parcel in) {
-            return new Note(in);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Note[] newArray(int size) {
-            return new Note[size];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 }

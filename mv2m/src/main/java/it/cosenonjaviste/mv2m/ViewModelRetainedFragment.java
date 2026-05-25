@@ -25,24 +25,17 @@ public class ViewModelRetainedFragment<VM extends ViewModel<?, ?>> extends Fragm
 
     VM viewModel;
 
-    @Override public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setRetainInstance(true);
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <P extends ViewModel<?, ?>> ViewModelRetainedFragment<P> getOrCreateFragment(FragmentManager fragmentManager, String tag) {
-        ViewModelRetainedFragment<P> fragment = (ViewModelRetainedFragment<P>) fragmentManager.findFragmentByTag(tag);
-        if (fragment == null) {
-            fragment = new ViewModelRetainedFragment<>();
-            fragmentManager.beginTransaction().add(fragment, tag).commit();
-        }
-        return fragment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void onDestroy() {
-        super.onDestroy();
-        if (viewModel != null) {
-            viewModel.destroy();
-        }
+    @Override
+    public void onDestroy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@ import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
-
 import it.cosenonjaviste.demomv2m.BR;
 import it.cosenonjaviste.demomv2m.databinding.NormalListItemBinding;
 import it.cosenonjaviste.demomv2m.databinding.TitleListItemBinding;
@@ -34,33 +33,6 @@ public class RecyclerViewDemoActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        RecyclerView recyclerView = new RecyclerView(this);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        setContentView(recyclerView);
-        ObservableArrayList<DemoItem> items = new ObservableArrayList<>();
-
-        BindableAdapter<DemoItem> adapter = new BindableAdapter<>(items);
-
-        adapter.addViewType(new BindableAdapter.ViewHolderFactory<NormalDemoItem>() {
-            @Override public BindableViewHolder<NormalDemoItem> create(ViewGroup viewGroup) {
-                return BindableViewHolder.create(NormalListItemBinding.inflate(getLayoutInflater(), viewGroup, false), BR.item);
-            }
-        }, NormalDemoItem.class);
-        adapter.addViewType(BindableViewHolder.<TitleDemoItem>factory(getLayoutInflater(), BR.item, new BindableViewHolder.BindingInflater() {
-            @Override public ViewDataBinding inflate(LayoutInflater layoutInflater, ViewGroup viewGroup, boolean attachToRoot) {
-                return TitleListItemBinding.inflate(layoutInflater, viewGroup, attachToRoot);
-            }
-        }), TitleDemoItem.class);
-
-        recyclerView.setAdapter(adapter);
-
-        items.add(new TitleDemoItem("Title"));
-        items.add(new NormalDemoItem("normal1"));
-        items.add(new NormalDemoItem("normal2"));
-        items.add(new NormalDemoItem("normal3"));
-        items.add(new NormalDemoItem("normal4"));
-        items.add(new NormalDemoItem("normal5"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

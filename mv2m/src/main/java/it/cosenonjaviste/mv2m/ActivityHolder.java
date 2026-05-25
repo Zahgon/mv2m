@@ -23,53 +23,38 @@ public class ActivityHolder {
     private ViewModelContainer<?> viewModelContainer;
 
     public void setViewModelContainer(ViewModelContainer<?> viewModelContainer) {
-        this.viewModelContainer = viewModelContainer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Activity getActivity() {
-        return viewModelContainer.getActivity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void startActivity(Intent intent) {
-        viewModelContainer.startActivity(intent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void startActivityForResult(Intent intent, int requestCode) {
-        viewModelContainer.startActivityForResult(intent, requestCode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void finishActivity() {
-        Activity activity = getActivity();
-        if (activity != null) {
-            activity.finish();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void finishActivity(ActivityResult result) {
-        Activity activity = getActivity();
-        if (activity != null) {
-            Intent intent = new Intent();
-            intent.putExtra(ViewModelManager.RESULT_DATA, result.getData());
-            activity.setResult(result.isResultOk() ? Activity.RESULT_OK : Activity.RESULT_CANCELED, intent);
-            activity.finish();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <ARG, VM extends ViewModel<ARG, ?>, F extends ViewModelFragment<VM>> F instantiateFragment(Class<F> cls, ARG argument) {
-        return ArgumentManager.instantiateFragment(getActivity(), cls, argument);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <ARG, VM extends ViewModel<ARG, ?>, A extends ViewModelActivity<VM>> void startActivity(Class<A> cls, ARG argument) {
-        Activity activity = getActivity();
-        if (activity != null) {
-            activity.startActivity(ArgumentManager.createIntent(activity, cls, argument));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <ARG, VM extends ViewModel<ARG, ?>, A extends ViewModelActivity<VM>> void startActivityForResult(Class<A> cls, int requestCode, ARG argument) {
-        Activity activity = getActivity();
-        if (activity != null) {
-            activity.startActivityForResult(ArgumentManager.createIntent(activity, cls, argument), requestCode);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,9 +19,7 @@ import android.databinding.ObservableArrayList;
 import android.databinding.ObservableBoolean;
 import android.os.Parcel;
 import android.os.Parcelable;
-
 import java.util.List;
-
 import it.cosenonjaviste.demomv2m.model.Note;
 
 public class NoteListModel implements Parcelable {
@@ -43,60 +41,48 @@ public class NoteListModel implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        dest.writeParcelable(error, flags);
-        dest.writeList(items);
-        dest.writeByte((byte) (loaded ? 1 : 0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int describeContents() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final Creator<NoteListModel> CREATOR = new Creator<NoteListModel>() {
+
         @Override
         public NoteListModel createFromParcel(Parcel in) {
-            return new NoteListModel(in);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public NoteListModel[] newArray(int size) {
-            return new NoteListModel[size];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
     public ObservableArrayList<Note> getItems() {
-        return items;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableBoolean getError() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void loadedData(List<Note> notes) {
-        items.addAll(notes);
-        error.set(false);
-        loaded = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isLoaded() {
-        return loaded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void loadedWithError() {
-        error.set(true);
-        loaded = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void updateItem(Note newNote) {
-        int pos = 0;
-        for (Note note : items) {
-            if (note.getObjectId().equals(newNote.getObjectId())) {
-                items.set(pos, newNote);
-                return;
-            }
-            pos++;
-        }
-        items.add(newNote);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

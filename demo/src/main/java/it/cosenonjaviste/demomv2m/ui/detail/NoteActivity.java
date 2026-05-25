@@ -17,7 +17,6 @@ package it.cosenonjaviste.demomv2m.ui.detail;
 
 import android.databinding.DataBindingUtil;
 import android.os.Bundle;
-
 import it.cosenonjaviste.demomv2m.R;
 import it.cosenonjaviste.demomv2m.core.detail.NoteViewModel;
 import it.cosenonjaviste.demomv2m.databinding.NoteDetailBinding;
@@ -27,18 +26,13 @@ import it.cosenonjaviste.mv2m.ViewModelActivity;
 
 public class NoteActivity extends ViewModelActivity<NoteViewModel> {
 
-    @Override public NoteViewModel createViewModel() {
-        return new NoteViewModel(
-                ObjectFactory.singleton().backgroundExecutor(),
-                ObjectFactory.singleton().uiExecutor(),
-                ObjectFactory.singleton().noteLoaderService(),
-                ObjectFactory.singleton().noteSaverService(),
-                new SnackbarMessageManager());
+    @Override
+    public NoteViewModel createViewModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override protected void onCreate(Bundle state) {
-        super.onCreate(state);
-        NoteDetailBinding binding = DataBindingUtil.setContentView(this, R.layout.note_detail);
-        binding.setViewModel(viewModel);
+    @Override
+    protected void onCreate(Bundle state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

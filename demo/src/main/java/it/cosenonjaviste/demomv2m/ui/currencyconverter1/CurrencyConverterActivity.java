@@ -17,7 +17,6 @@ package it.cosenonjaviste.demomv2m.ui.currencyconverter1;
 
 import android.databinding.DataBindingUtil;
 import android.os.Bundle;
-
 import it.cosenonjaviste.demomv2m.R;
 import it.cosenonjaviste.demomv2m.core.currencyconverter1.CurrencyConverterViewModel;
 import it.cosenonjaviste.demomv2m.core.currencyconverter1.RateLoader;
@@ -26,14 +25,13 @@ import it.cosenonjaviste.mv2m.ViewModelActivity;
 
 public class CurrencyConverterActivity extends ViewModelActivity<CurrencyConverterViewModel> {
 
-    @Override public CurrencyConverterViewModel createViewModel() {
-        return new CurrencyConverterViewModel(RateLoader.instance());
+    @Override
+    public CurrencyConverterViewModel createViewModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        CurrencyConverterBinding binding = DataBindingUtil.setContentView(this, R.layout.currency_converter);
-        binding.setViewModel(viewModel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,6 +16,7 @@
 package it.cosenonjaviste.demomv2m.model;
 
 public class SaveResponse {
+
     private String objectId;
 
     SaveResponse() {
@@ -26,6 +27,6 @@ public class SaveResponse {
     }
 
     public String getObjectId() {
-        return objectId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

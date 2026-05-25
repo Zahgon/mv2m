@@ -19,7 +19,6 @@ import android.databinding.ObservableBoolean;
 import android.databinding.ObservableInt;
 import android.os.Parcel;
 import android.os.Parcelable;
-
 import it.cosenonjaviste.demomv2m.model.Note;
 import it.cosenonjaviste.twowaydatabinding.ObservableString;
 
@@ -49,67 +48,61 @@ public class NoteModel implements Parcelable {
     }
 
     public ObservableBoolean getError() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableString getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableString getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableInt getTitleError() {
-        return titleError;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableInt getTextError() {
-        return textError;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void update(Note note) {
-        noteId = note.getObjectId();
-        title.set(note.getTitle());
-        text.set(note.getText());
-        error.set(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        dest.writeString(noteId);
-        dest.writeParcelable(title, flags);
-        dest.writeParcelable(text, flags);
-        dest.writeParcelable(titleError, flags);
-        dest.writeParcelable(textError, flags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int describeContents() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final Creator<NoteModel> CREATOR = new Creator<NoteModel>() {
+
         @Override
         public NoteModel createFromParcel(Parcel in) {
-            return new NoteModel(in);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public NoteModel[] newArray(int size) {
-            return new NoteModel[size];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
     public boolean isLoaded() {
-        return title.get() != null || error.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNoteId() {
-        return noteId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNoteId(String noteId) {
-        this.noteId = noteId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

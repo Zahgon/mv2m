@@ -21,7 +21,8 @@ import it.cosenonjaviste.mv2m.ActivityHolder;
 
 public class ActivityNavigator implements Navigator {
 
-    @Override public void openDetail(ActivityHolder activityHolder, String noteId) {
-        activityHolder.startActivityForResult(NoteActivity.class, OPEN_DETAIL, noteId);
+    @Override
+    public void openDetail(ActivityHolder activityHolder, String noteId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

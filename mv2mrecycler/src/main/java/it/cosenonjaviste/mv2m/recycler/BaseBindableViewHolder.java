@@ -31,10 +31,10 @@ public class BaseBindableViewHolder<B extends ViewDataBinding, T> extends Bindab
     }
 
     public void bind(T item) {
-        this.item.set(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObservableField<T> getItem() {
-        return item;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

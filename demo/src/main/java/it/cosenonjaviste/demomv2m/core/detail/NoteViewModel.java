@@ -18,9 +18,7 @@ package it.cosenonjaviste.demomv2m.core.detail;
 import android.databinding.ObservableBoolean;
 import android.databinding.ObservableInt;
 import android.support.annotation.NonNull;
-
 import java.util.concurrent.Executor;
-
 import it.cosenonjaviste.demomv2m.R;
 import it.cosenonjaviste.demomv2m.core.MessageManager;
 import it.cosenonjaviste.demomv2m.model.Note;
@@ -34,7 +32,9 @@ import retrofit.RetrofitError;
 public class NoteViewModel extends ViewModel<String, NoteModel> {
 
     private final Executor backgroundExecutor;
+
     private final Executor uiExecutor;
+
     private NoteLoader noteLoader;
 
     private NoteSaver noteSaver;
@@ -53,74 +53,52 @@ public class NoteViewModel extends ViewModel<String, NoteModel> {
         this.messageManager = messageManager;
     }
 
-    @NonNull @Override public NoteModel createModel() {
-        return new NoteModel();
+    @NonNull
+    @Override
+    public NoteModel createModel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void resume() {
-        if (!loading.get() && !model.isLoaded() && getArgument() != null) {
-            reloadData();
-        }
+    @Override
+    public void resume() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void reloadData() {
-        loading.set(true);
-        backgroundExecutor.execute(new Runnable() {
-            @Override public void run() {
-                executeServerCall();
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void executeServerCall() {
         try {
             final Note note = noteLoader.load(getArgument());
             uiExecutor.execute(new Runnable() {
-                @Override public void run() {
-                    model.update(note);
-                    loading.set(false);
+
+                @Override
+                public void run() {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             });
         } catch (Exception e) {
             uiExecutor.execute(new Runnable() {
-                @Override public void run() {
-                    model.getError().set(true);
-                    loading.set(false);
+
+                @Override
+                public void run() {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             });
         }
     }
 
     public void save() {
-        boolean titleValid = checkMandatory(model.getTitle(), model.getTitleError());
-        boolean textValid = checkMandatory(model.getText(), model.getTextError());
-        if (titleValid && textValid) {
-            sending.set(true);
-            backgroundExecutor.execute(new Runnable() {
-                @Override public void run() {
-                    try {
-                        Note note = new Note(null, model.getTitle().get(), model.getText().get());
-                        String noteId = model.getNoteId();
-                        if (noteId == null) {
-                            noteId = noteSaver.createNewNote(note).getObjectId();
-                            model.setNoteId(noteId);
-                        } else {
-                            noteSaver.save(noteId, note);
-                        }
-                        hideSendProgressAndShoMessage(R.string.note_saved);
-                    } catch (RetrofitError e) {
-                        hideSendProgressAndShoMessage(R.string.error_saving_note);
-                    }
-                }
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void hideSendProgressAndShoMessage(final int message) {
         uiExecutor.execute(new Runnable() {
-            @Override public void run() {
-                messageManager.showMessage(activityHolder, message);
-                sending.set(false);
+
+            @Override
+            public void run() {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }
@@ -131,7 +109,8 @@ public class NoteViewModel extends ViewModel<String, NoteModel> {
         return !empty;
     }
 
-    @Override public ActivityResult onBackPressed() {
-        return new ActivityResult(true, new Note(model.getNoteId(), model.getTitle().get(), model.getText().get()));
+    @Override
+    public ActivityResult onBackPressed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

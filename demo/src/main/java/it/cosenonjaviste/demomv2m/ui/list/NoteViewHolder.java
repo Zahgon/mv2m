@@ -22,6 +22,7 @@ import it.cosenonjaviste.demomv2m.model.Note;
 import it.cosenonjaviste.mv2m.recycler.BaseBindableViewHolder;
 
 public class NoteViewHolder extends BaseBindableViewHolder<NoteListItemBinding, Note> {
+
     private final NoteListViewModel viewModel;
 
     protected NoteViewHolder(NoteListItemBinding binding, NoteListViewModel viewModel) {
@@ -30,6 +31,6 @@ public class NoteViewHolder extends BaseBindableViewHolder<NoteListItemBinding, 
     }
 
     public void openDetail() {
-        viewModel.openDetail(item.get().getObjectId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
